@@ -1,5 +1,12 @@
 # pyMC WM1303 — LoRa Multi-Channel Bridge/Repeater
 
+> [!IMPORTANT]
+> **This project is frozen and no longer developed. It continues as [oeHoe-OpenHop](https://github.com/HansvanMeer/oeHoe-OpenHop).**
+>
+> pyMC_WM1303 brought its own bridge engine, web UI and overlays on top of pyMC_core and pyMC_Repeater. Since then, [OpenHop](https://github.com/openhop-dev/openhop_repeater) (the successor of pyMC_Repeater) has gained much of that functionality itself. oeHoe-OpenHop is the restart of this project as a plugin for the official, unmodified OpenHop: it uses as much of the existing OpenHop functionality as possible (radio settings, duty cycle, repeating between radios, sensors and GPS) and only adds what OpenHop cannot do itself, which is driving the multi-channel hardware. Every channel you switch on appears in OpenHop as a radio of its own.
+>
+> For new installations, use [oeHoe-OpenHop](https://github.com/HansvanMeer/oeHoe-OpenHop/releases/latest). Version 2.7.7 is the last release of pyMC_WM1303; no new releases or fixes will follow. The code and documentation below remain available for reference.
+
 A multi-channel LoRa bridge and repeater that turns an SX1302/SX1303-based concentrator into a **MeshCore multi-channel radio gateway**. It receives, deduplicates, and retransmits packets across up to 6 independent LoRa channels — each with its own frequency, bandwidth, spreading factor, coding rate, and TX power — enabling MeshCore nodes on different channels to communicate through a single device.
 
 Built on top of the MeshCore core ([pyMC_core](https://github.com/HansvanMeer/pyMC_core) fork, dev — upstream now at [openhop-dev/openhop_core](https://github.com/openhop-dev/openhop_core)) and the repeater application ([pyMC_Repeater](https://github.com/HansvanMeer/pyMC_Repeater) fork, dev — upstream now at [openhop-dev/openhop_repeater](https://github.com/openhop-dev/openhop_repeater)), this project adds the WM1303-specific backend, bridge engine, web management UI, and all HAL-level modifications needed to run the concentrator as a multi-channel MeshCore repeater.
@@ -99,6 +106,8 @@ This project targets Raspberry Pi–based systems with an SX1302 or SX1303 conce
 > **Tip:** Fewer active channels = more stable operation. 4 channels maximum is recommended.
 
 ## Quick Start
+
+> **Note:** pyMC_WM1303 is frozen. For a new installation, use [oeHoe-OpenHop](https://github.com/HansvanMeer/oeHoe-OpenHop) instead.
 
 ### Prerequisites
 
@@ -293,6 +302,7 @@ With slower LoRa settings, the same message takes **much** longer:
 
 | Repository | Purpose |
 |-----------|--------|
+| [HansvanMeer/oeHoe-OpenHop](https://github.com/HansvanMeer/oeHoe-OpenHop) | **Successor of this project:** plugin that makes multi-channel LoRa hardware available as OpenHop radios |
 | [HansvanMeer/sx1302_hal](https://github.com/HansvanMeer/sx1302_hal) | SX1302 HAL v2.10 (fork) |
 | [HansvanMeer/pyMC_core](https://github.com/HansvanMeer/pyMC_core) | MeshCore core library (fork, dev branch — upstream now at [openhop-dev/openhop_core](https://github.com/openhop-dev/openhop_core)) |
 | [HansvanMeer/pyMC_Repeater](https://github.com/HansvanMeer/pyMC_Repeater) | MeshCore repeater application (fork, dev branch — upstream now at [openhop-dev/openhop_repeater](https://github.com/openhop-dev/openhop_repeater)) |
