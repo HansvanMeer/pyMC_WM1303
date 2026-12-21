@@ -110,6 +110,27 @@ fi
 # Clean up reexec marker
 unset _WM1303_REEXEC 2>/dev/null || true
 
+# --- pyMC_WM1303 is frozen ---------------------------------------------------
+# This project is no longer developed and continues as oeHoe-OpenHop. Stop here
+# and point there, unless the frozen version is asked for on purpose. This runs
+# after the self-reexec, so the notice appears once, before anything is changed.
+cat >&2 <<'FROZEN'
+
+  pyMC_WM1303 is frozen and no longer developed.
+  It continues as oeHoe-OpenHop, a plugin for the official, unmodified OpenHop:
+    https://github.com/HansvanMeer/oeHoe-OpenHop
+
+FROZEN
+if [ "${WM1303_ALLOW_FROZEN:-0}" != "1" ]; then
+    cat >&2 <<FROZEN_HOW
+  Nothing was installed or changed. To install or upgrade the frozen
+  pyMC_WM1303 2.7.7 anyway, run:
+    curl -sSL ${BOOTSTRAP_RAW_URL} | sudo WM1303_ALLOW_FROZEN=1 bash
+
+FROZEN_HOW
+    exit 1
+fi
+
 # --- Parse --non-interactive flag --------------------------------------------
 NON_INTERACTIVE=0
 for arg in "$@"; do
